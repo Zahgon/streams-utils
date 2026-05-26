@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.paumard.spliterators;
 
 import java.util.List;
@@ -22,7 +21,6 @@ import java.util.Spliterator;
 import java.util.function.Consumer;
 import java.util.stream.Stream;
 import java.util.stream.StreamSupport;
-
 import static java.util.stream.Collectors.toList;
 
 /**
@@ -33,8 +31,7 @@ public class CyclingSpliterator<E> implements Spliterator<Stream<E>> {
     private final List<E> list;
 
     public static <E> CyclingSpliterator<E> of(Spliterator<E> spliterator) {
-        Objects.requireNonNull(spliterator);
-        return new CyclingSpliterator<>(spliterator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private CyclingSpliterator(List<E> list) {
@@ -47,22 +44,21 @@ public class CyclingSpliterator<E> implements Spliterator<Stream<E>> {
 
     @Override
     public boolean tryAdvance(Consumer<? super Stream<E>> action) {
-        action.accept(list.stream());
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Spliterator<Stream<E>> trySplit() {
-        return new CyclingSpliterator<>(list);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long estimateSize() {
-        return Long.MAX_VALUE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int characteristics() {
-        return Spliterator.ORDERED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

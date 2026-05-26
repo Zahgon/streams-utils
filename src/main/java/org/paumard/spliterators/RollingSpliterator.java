@@ -13,11 +13,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.paumard.spliterators;
 
 import org.paumard.streams.StreamsUtils;
-
 import java.util.Objects;
 import java.util.Spliterator;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -32,22 +30,20 @@ import java.util.stream.Stream;
 public class RollingSpliterator<E> implements Spliterator<Stream<E>> {
 
     private final int grouping;
+
     private final Spliterator<E> spliterator;
-    private final Object[] buffer; // we cant create arrays of E
+
+    // we cant create arrays of E
+    private final Object[] buffer;
+
     private final AtomicInteger bufferWriteIndex = new AtomicInteger(0);
+
     private final AtomicInteger bufferReadIndex = new AtomicInteger(0);
+
     private boolean lastBufferSent = false;
 
     public static <E> RollingSpliterator<E> of(Spliterator<E> spliterator, int grouping) {
-        Objects.requireNonNull(spliterator);
-        if (grouping < 2) {
-            throw new IllegalArgumentException("Why would you be creating a rolling spliterator with a grouping factor of less than 2?");
-        }
-        if ((spliterator.characteristics() & Spliterator.ORDERED) == 0) {
-            throw new IllegalArgumentException("Why would you create a rolling spliterator on a non-ordered spliterator?");
-        }
-
-        return new RollingSpliterator<>(spliterator, grouping);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private RollingSpliterator(Spliterator<E> spliterator, int grouping) {
@@ -58,50 +54,23 @@ public class RollingSpliterator<E> implements Spliterator<Stream<E>> {
 
     @Override
     public boolean tryAdvance(Consumer<? super Stream<E>> action) {
-        boolean hasMore = true;
-
-        if ((bufferWriteIndex.get() == bufferReadIndex.get()) && hasMore) {
-            for (int i = 0; i < grouping; i++) {
-                if (!advance(this.spliterator)) {
-                    hasMore = false;
-                }
-            }
-        }
-        if (!advance(spliterator)) {
-            hasMore = false;
-        }
-
-        if (hasMore) {
-            Stream<E> subStream = buildSubstream();
-            action.accept(subStream);
-            return true;
-        } else if (!lastBufferSent) {
-            Stream<E> subStream = buildSubstream();
-            action.accept(subStream);
-            lastBufferSent = true;
-            return true;
-        } else {
-            return false;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean advance(Spliterator<E> spliterator) {
-        return spliterator.tryAdvance(
-                element -> {
-                    buffer[bufferWriteIndex.get() % buffer.length] = element;
-                    bufferWriteIndex.incrementAndGet();
-                });
+        return spliterator.tryAdvance(element -> {
+            buffer[bufferWriteIndex.get() % buffer.length] = element;
+            bufferWriteIndex.incrementAndGet();
+        });
     }
 
     @Override
     public Spliterator<Stream<E>> trySplit() {
-        Spliterator<E> splitSpliterator = spliterator.trySplit();
-        return splitSpliterator == null ? null : new RollingSpliterator<>(splitSpliterator, grouping);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     private Stream<E> buildSubstream() {
-
         Stream.Builder<E> subBuilder = Stream.builder();
         for (int i = 0; i < grouping; i++) {
             subBuilder.add((E) buffer[(i + bufferReadIndex.get()) % buffer.length]);
@@ -112,13 +81,11 @@ public class RollingSpliterator<E> implements Spliterator<Stream<E>> {
 
     @Override
     public long estimateSize() {
-        long estimateSize = spliterator.estimateSize();
-        return estimateSize == Long.MAX_VALUE ? Long.MAX_VALUE : estimateSize - grouping + 1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int characteristics() {
-        // this spliterator is already ordered
-        return spliterator.characteristics() & ~Spliterator.SORTED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

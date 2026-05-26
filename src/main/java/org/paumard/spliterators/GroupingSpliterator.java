@@ -13,11 +13,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.paumard.spliterators;
 
 import org.paumard.streams.StreamsUtils;
-
 import java.util.Objects;
 import java.util.Spliterator;
 import java.util.function.Consumer;
@@ -31,21 +29,17 @@ import java.util.stream.Stream;
 public class GroupingSpliterator<E> implements Spliterator<Stream<E>> {
 
     private final long grouping;
+
     private final Spliterator<E> spliterator;
+
     private Stream.Builder<E> builder = Stream.builder();
+
     private boolean firstGroup = true;
+
     private boolean lastBuilderHasBeenConsumed = false;
 
     public static <E> GroupingSpliterator<E> of(Spliterator<E> spliterator, long grouping) {
-        Objects.requireNonNull(spliterator);
-        if (grouping < 2) {
-            throw new IllegalArgumentException("Why would you build a grouping spliterator with a grouping factor of less than 2?");
-        }
-        if ((spliterator.characteristics() & Spliterator.ORDERED) == 0) {
-            throw new IllegalArgumentException("Why would you build a grouping spliterator on a non-ordered spliterator?");
-        }
-
-        return new GroupingSpliterator<>(spliterator, grouping);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private GroupingSpliterator(Spliterator<E> spliterator, long grouping) {
@@ -55,53 +49,21 @@ public class GroupingSpliterator<E> implements Spliterator<Stream<E>> {
 
     @Override
     public boolean tryAdvance(Consumer<? super Stream<E>> action) {
-        if (lastBuilderHasBeenConsumed) {
-            return false;
-        }
-        boolean moreElements = true;
-        if (firstGroup) {
-            moreElements = spliterator.tryAdvance(builder::add);
-            firstGroup = false;
-        }
-        if (!moreElements) {
-            action.accept(builder.build());
-            lastBuilderHasBeenConsumed = true;
-            return true;
-        }
-        for (int i = 1; i < grouping && moreElements; i++) {
-            if (!spliterator.tryAdvance(builder::add)) {
-                moreElements = false;
-            }
-        }
-        Stream<E> subStream = builder.build();
-        action.accept(subStream);
-        if (moreElements) {
-            builder = Stream.builder();
-            moreElements = spliterator.tryAdvance(builder::add);
-        }
-
-        if (!moreElements) {
-            lastBuilderHasBeenConsumed = true;
-        }
-
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Spliterator<Stream<E>> trySplit() {
-        Spliterator<E> splitSpliterator = this.spliterator.trySplit();
-        return splitSpliterator == null ? null : new GroupingSpliterator<>(splitSpliterator, grouping);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long estimateSize() {
-        long estimateSize = spliterator.estimateSize();
-        return estimateSize == Long.MAX_VALUE ? Long.MAX_VALUE : estimateSize / grouping;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int characteristics() {
-        // this spliterator is already ordered
-        return spliterator.characteristics() & ~Spliterator.SORTED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

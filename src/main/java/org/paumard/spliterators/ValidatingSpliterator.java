@@ -13,11 +13,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.paumard.spliterators;
 
 import org.paumard.streams.StreamsUtils;
-
 import java.util.Objects;
 import java.util.Spliterator;
 import java.util.function.Consumer;
@@ -32,46 +30,44 @@ import java.util.function.Predicate;
 public class ValidatingSpliterator<E, R> implements Spliterator<R> {
 
     private final Spliterator<E> spliterator;
+
     private final Function<? super E, ? extends R> transformIfValid, transformIfNotValid;
+
     private final Predicate<? super E> validator;
 
     public static class Builder<E, R> {
 
         private Spliterator<E> spliterator;
+
         private Function<? super E, ? extends R> transformIfValid, transformIfNotValid;
+
         private Predicate<? super E> validator;
 
         public Builder() {
         }
 
         public Builder<E, R> with(Spliterator<E> spliterator) {
-            this.spliterator = Objects.requireNonNull(spliterator);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder<E, R> validatedBy(Predicate<? super E> validator) {
-            this.validator = Objects.requireNonNull(validator);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder<E, R> withValidFunction(Function<? super E, ? extends R> validFunction) {
-            this.transformIfValid = Objects.requireNonNull(validFunction);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder<E, R> withNotValidFunction(Function<? super E, ? extends R> notValidFunction) {
-            this.transformIfNotValid = Objects.requireNonNull(notValidFunction);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public ValidatingSpliterator<E, R> build() {
-            return new ValidatingSpliterator<>(spliterator, validator, transformIfValid, transformIfNotValid);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
-    ValidatingSpliterator(
-            Spliterator<E> spliterator, Predicate<? super E> validator,
-            Function<? super E, ? extends R> transformIfValid, Function<? super E, ? extends R> transformIfNotValid) {
+    ValidatingSpliterator(Spliterator<E> spliterator, Predicate<? super E> validator, Function<? super E, ? extends R> transformIfValid, Function<? super E, ? extends R> transformIfNotValid) {
         this.spliterator = Objects.requireNonNull(spliterator, "spliterator");
         this.validator = Objects.requireNonNull(validator, "validator");
         this.transformIfValid = Objects.requireNonNull(transformIfValid, "validFunction");
@@ -80,31 +76,21 @@ public class ValidatingSpliterator<E, R> implements Spliterator<R> {
 
     @Override
     public boolean tryAdvance(Consumer<? super R> action) {
-
-        return this.spliterator.tryAdvance(
-               e -> {
-                   if (validator.test(e)) {
-                       action.accept(transformIfValid.apply(e));
-                   } else {
-                       action.accept(transformIfNotValid.apply(e));
-                   }
-               }
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Spliterator<R> trySplit() {
-        Spliterator<E> split = this.spliterator.trySplit();
-        return split == null ? null : new ValidatingSpliterator<>(split, validator, transformIfValid, transformIfNotValid);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long estimateSize() {
-        return spliterator.estimateSize();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int characteristics() {
-        return this.spliterator.characteristics() & ~Spliterator.SORTED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

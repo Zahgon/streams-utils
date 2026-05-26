@@ -13,18 +13,15 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.paumard.spliterators;
 
 import org.paumard.streams.StreamsUtils;
-
 import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.Objects;
 import java.util.Spliterator;
 import java.util.function.Consumer;
 import java.util.stream.Stream;
-
 import static java.util.stream.Collectors.toList;
 import static org.paumard.streams.StreamsUtils.roll;
 
@@ -36,21 +33,16 @@ import static org.paumard.streams.StreamsUtils.roll;
 public class WeavingSpliterator<E> implements Spliterator<E> {
 
     private final Spliterator<E>[] spliterators;
+
     private final ArrayDeque<E> elements = new ArrayDeque<>();
+
     private boolean firstGroup = true;
+
     private boolean moreElements;
 
     @SafeVarargs
     public static <E> WeavingSpliterator<E> of(Spliterator<E>... spliterators) {
-        Objects.requireNonNull(spliterators);
-        if (spliterators.length < 2) {
-            throw new IllegalArgumentException("Why would you weave less than 2 spliterators?");
-        }
-        if (Stream.of(spliterators).mapToInt(Spliterator::characteristics).reduce(Spliterator.ORDERED, (i1, i2) -> i1 & i2) == 0) {
-            throw new IllegalArgumentException("Why would you want to weave non ordered spliterators?");
-        }
-
-        return new WeavingSpliterator<>(spliterators);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SafeVarargs
@@ -71,34 +63,18 @@ public class WeavingSpliterator<E> implements Spliterator<E> {
 
     @Override
     public boolean tryAdvance(Consumer<? super E> action) {
-        if (firstGroup) {
-            consumeOneElementOnEachSpliterator();
-            firstGroup = false;
-        }
-        if (!elements.isEmpty() && moreElements) {
-            action.accept(elements.pop());
-            return moreElements;
-        }
-        if (moreElements) {
-            consumeOneElementOnEachSpliterator();
-        }
-        if (!elements.isEmpty() && moreElements) {
-            action.accept(elements.pop());
-            return moreElements;
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     @Override
     public Spliterator<E> trySplit() {
-        WeavingSpliterator<E>[] splitSpliterators = Stream.of(spliterators).map(Spliterator::trySplit).toArray(WeavingSpliterator[]::new);
-        return Stream.of(splitSpliterators).noneMatch(Objects::isNull) ? new WeavingSpliterator<>(splitSpliterators) : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long estimateSize() {
-        return hasMaxValueSize() ? Long.MAX_VALUE : Stream.of(spliterators).mapToLong(Spliterator::estimateSize).min().getAsLong()*spliterators.length;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean hasMaxValueSize() {
@@ -107,9 +83,6 @@ public class WeavingSpliterator<E> implements Spliterator<E> {
 
     @Override
     public int characteristics() {
-        return Stream.of(spliterators)
-                .mapToInt(Spliterator::characteristics)
-                .reduce(0xFFFFFFFF, (i1, i2) -> i1 & i2)
-                & ~Spliterator.SORTED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

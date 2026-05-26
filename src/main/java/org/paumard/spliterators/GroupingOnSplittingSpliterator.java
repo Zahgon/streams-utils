@@ -13,11 +13,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.paumard.spliterators;
 
 import org.paumard.streams.StreamsUtils;
-
 import java.util.Objects;
 import java.util.Spliterator;
 import java.util.function.Consumer;
@@ -32,32 +30,28 @@ import java.util.stream.Stream;
 public class GroupingOnSplittingSpliterator<E> implements Spliterator<Stream<E>> {
 
     private final Spliterator<E> spliterator;
+
     private final Predicate<? super E> splitter;
+
     private final boolean included;
 
     private Stream.Builder<E> currentBuidler = Stream.builder();
+
     private Stream.Builder<E> nextBuilder = Stream.builder();
+
     private boolean gateOpen = false;
+
     private boolean groupReady = false;
+
     private boolean builderReady = true;
+
     private boolean hasMore = true;
 
-    public static <E> GroupingOnSplittingSpliterator<E> of(
-            Spliterator<E> spliterator,
-            Predicate<? super E> splitter, boolean included) {
-        Objects.requireNonNull(spliterator);
-        Objects.requireNonNull(splitter);
-
-        if ((spliterator.characteristics() & Spliterator.ORDERED) == 0) {
-            throw new IllegalArgumentException("Why would you build a grouping on gating spliterator on a non-ordered spliterator?");
-        }
-
-        return new GroupingOnSplittingSpliterator<E>(spliterator, splitter, included);
+    public static <E> GroupingOnSplittingSpliterator<E> of(Spliterator<E> spliterator, Predicate<? super E> splitter, boolean included) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private GroupingOnSplittingSpliterator(
-            Spliterator<E> spliterator,
-            Predicate<? super E> splitter, boolean included) {
+    private GroupingOnSplittingSpliterator(Spliterator<E> spliterator, Predicate<? super E> splitter, boolean included) {
         this.spliterator = spliterator;
         this.splitter = splitter;
         this.included = included;
@@ -65,58 +59,21 @@ public class GroupingOnSplittingSpliterator<E> implements Spliterator<Stream<E>>
 
     @Override
     public boolean tryAdvance(Consumer<? super Stream<E>> action) {
-        if (!hasMore) {
-            return false;
-        }
-        hasMore = true;
-        while (hasMore && !groupReady) {
-            hasMore = spliterator.tryAdvance(e -> {
-                if (gateOpen && splitter.test(e)) {
-                    if (included) {
-                        nextBuilder.add(e);
-                    }
-                    groupReady = true;
-                }
-                if (gateOpen && !splitter.test(e)) {
-                    currentBuidler.add(e);
-                    builderReady = false;
-                }
-                if (!gateOpen && splitter.test(e)) {
-                    gateOpen = true;
-                    if (included) {
-                        currentBuidler.add(e);
-                    }
-                    builderReady = false;
-                }
-            });
-        }
-
-        if ((groupReady || !hasMore) && !builderReady) {
-            action.accept(currentBuidler.build());
-            currentBuidler = nextBuilder;
-            groupReady = false;
-            if (hasMore) {
-                nextBuilder = Stream.builder();
-            }
-        }
-
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Spliterator<Stream<E>> trySplit() {
-        Spliterator<E> splitSpliterator = this.spliterator.trySplit();
-        return splitSpliterator == null ? null : new GroupingOnSplittingSpliterator<>(splitSpliterator, splitter, included);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long estimateSize() {
-        return 0L;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int characteristics() {
-        // this spliterator is already ordered
-        return spliterator.characteristics() & ~Spliterator.SORTED & ~Spliterator.SIZED & ~Spliterator.SUBSIZED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

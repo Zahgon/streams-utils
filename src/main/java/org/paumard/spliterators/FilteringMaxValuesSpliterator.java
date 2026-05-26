@@ -13,11 +13,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.paumard.spliterators;
 
 import org.paumard.streams.StreamsUtils;
-
 import java.lang.reflect.Array;
 import java.util.*;
 import java.util.function.Consumer;
@@ -32,29 +30,22 @@ import java.util.stream.Stream;
 public class FilteringMaxValuesSpliterator<E> implements Spliterator<E> {
 
     private final Spliterator<E> spliterator;
+
     private final Comparator<? super E> comparator;
+
     private final int numberOfMaxes;
+
     private boolean hasMore = true;
+
     private boolean maxesBuilt = false;
+
     private Iterator<E> maxes;
 
-    public static <E> FilteringMaxValuesSpliterator<E> of(
-            Spliterator<E> spliterator,
-            int numberOfMaxes,
-            Comparator<? super E> comparator) {
-        Objects.requireNonNull(spliterator);
-        Objects.requireNonNull(comparator);
-        if (numberOfMaxes < 2) {
-            throw new IllegalArgumentException("numberOfMaxes should not be less than 2");
-        }
-
-        return new FilteringMaxValuesSpliterator<>(spliterator, numberOfMaxes, comparator);
+    public static <E> FilteringMaxValuesSpliterator<E> of(Spliterator<E> spliterator, int numberOfMaxes, Comparator<? super E> comparator) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private FilteringMaxValuesSpliterator(
-            Spliterator<E> spliterator,
-            int numberOfMaxes,
-            Comparator<? super E> comparator) {
+    private FilteringMaxValuesSpliterator(Spliterator<E> spliterator, int numberOfMaxes, Comparator<? super E> comparator) {
         this.spliterator = spliterator;
         this.numberOfMaxes = numberOfMaxes;
         this.comparator = comparator;
@@ -62,49 +53,37 @@ public class FilteringMaxValuesSpliterator<E> implements Spliterator<E> {
 
     @Override
     public boolean tryAdvance(Consumer<? super E> action) {
-
-        InsertionTab<E> insertionTab = new InsertionTab<>(this.numberOfMaxes, this.comparator);
-        while (hasMore) {
-            hasMore = spliterator.tryAdvance(insertionTab);
-        }
-
-        if (!maxesBuilt) {
-            maxes = insertionTab.getResult().collect(Collectors.toList()).iterator();
-            maxesBuilt = true;
-        }
-        if (maxesBuilt && maxes.hasNext()) {
-            action.accept(maxes.next());
-            return true;
-        }
-
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Spliterator<E> trySplit() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long estimateSize() {
-        return 0L;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int characteristics() {
-        return spliterator.characteristics() & ~Spliterator.SIZED & ~Spliterator.SUBSIZED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Comparator<? super E> getComparator() {
-        return this.spliterator.getComparator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static class InsertionTab<T> implements Consumer<T> {
 
         private final T[] tab;
+
         private final Map<T, Stream.Builder<T>> map;
+
         private int currentIndex;
+
         private final Comparator<? super T> comparator;
 
         @SuppressWarnings("unchecked")
@@ -116,33 +95,16 @@ public class FilteringMaxValuesSpliterator<E> implements Spliterator<E> {
         }
 
         public void accept(T t) {
-            if (currentIndex < tab.length) {
-                insertInDecreasingOrder(tab, t, currentIndex);
-                addToResults(map, t);
-                currentIndex++;
-                return;
-            }
-            int compare = comparator.compare(tab[tab.length - 1], t);
-            if (compare < 0) {
-                addToResults(map, t);
-                if (comparator.compare(tab[tab.length - 1], tab[tab.length - 2]) != 0) {
-                    removeFromResults(map, tab[tab.length - 1]);
-                }
-                insertInDecreasingOrder(tab, t, tab.length - 1);
-            } else if (compare > 0) {
-                removeFromResults(map, t);
-            } else if (compare == 0) {
-                map.get(t).add(t);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private void insertInDecreasingOrder(T[] tab, T t, int maxIndex) {
             int index = 0;
-            while(index < maxIndex) {
+            while (index < maxIndex) {
                 if (comparator.compare(tab[index], t) > 0) {
                     index++;
                 } else {
-                    for (int i = maxIndex ; i > index ; i--) {
+                    for (int i = maxIndex; i > index; i--) {
                         tab[i] = tab[i - 1];
                     }
                     break;

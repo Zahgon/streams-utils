@@ -13,11 +13,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.paumard.spliterators;
 
 import org.paumard.streams.StreamsUtils;
-
 import java.util.Map;
 import java.util.Objects;
 import java.util.Spliterator;
@@ -33,19 +31,13 @@ import java.util.function.Consumer;
 public class AccumulatingEntriesSpliterator<K, V> implements Spliterator<Map.Entry<K, V>> {
 
     private BinaryOperator<V> operator;
+
     private final Spliterator<Map.Entry<K, V>> spliterator;
+
     private AtomicReference<V> accumulator;
 
     public static <K, V> AccumulatingEntriesSpliterator<K, V> of(Spliterator<Map.Entry<K, V>> spliterator, BinaryOperator<V> operator) {
-
-        Objects.requireNonNull(spliterator);
-        Objects.requireNonNull(operator);
-
-        if ((spliterator.characteristics() & Spliterator.ORDERED) == 0) {
-            throw new IllegalArgumentException(("Why would you try to accumulate a non-ORDERED spliterator?"));
-        }
-
-        return new AccumulatingEntriesSpliterator<>(spliterator, operator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private AccumulatingEntriesSpliterator(Spliterator<Map.Entry<K, V>> spliterator, BinaryOperator<V> operator) {
@@ -55,34 +47,21 @@ public class AccumulatingEntriesSpliterator<K, V> implements Spliterator<Map.Ent
 
     @Override
     public boolean tryAdvance(Consumer<? super Map.Entry<K, V>> action) {
-        boolean hasMore = spliterator.tryAdvance(
-                entry -> {
-                    if (accumulator == null) {
-                        accumulator = new AtomicReference<>(entry.getValue());
-                        action.accept(entry);
-                    } else {
-                        entry.setValue(accumulator.accumulateAndGet(entry.getValue(), operator));
-                        action.accept(entry);
-                    }
-                }
-        );
-
-        return hasMore;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Spliterator<Map.Entry<K, V>> trySplit() {
-        Spliterator<Map.Entry<K, V>> splitSpliterator = spliterator.trySplit();
-        return splitSpliterator == null ? null : new AccumulatingEntriesSpliterator<>(splitSpliterator, operator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long estimateSize() {
-        return spliterator.estimateSize();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int characteristics() {
-        return this.spliterator.characteristics();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

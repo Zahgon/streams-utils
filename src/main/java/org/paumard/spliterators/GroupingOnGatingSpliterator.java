@@ -13,11 +13,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.paumard.spliterators;
 
 import org.paumard.streams.StreamsUtils;
-
 import java.util.Objects;
 import java.util.Spliterator;
 import java.util.function.Consumer;
@@ -32,35 +30,28 @@ import java.util.stream.Stream;
 public class GroupingOnGatingSpliterator<E> implements Spliterator<Stream<E>> {
 
     private final Spliterator<E> spliterator;
+
     private final Predicate<? super E> open;
+
     private final Predicate<? super E> close;
+
     private final boolean openingElementIncluded;
+
     private final boolean closingElementIncluded;
 
     private Stream.Builder<E> builder = Stream.builder();
+
     private boolean gateOpen = false;
+
     private boolean groupReady = false;
+
     private boolean builderEmpty = true;
 
-    public static <E> GroupingOnGatingSpliterator<E> of(
-            Spliterator<E> spliterator,
-            Predicate<? super E> open, boolean openingElementIncluded,
-            Predicate<? super E> close, boolean closingElementIncluded) {
-        Objects.requireNonNull(spliterator);
-        Objects.requireNonNull(open);
-        Objects.requireNonNull(close);
-
-        if ((spliterator.characteristics() & Spliterator.ORDERED) == 0) {
-            throw new IllegalArgumentException("Why would you build a grouping on gating spliterator on a non-ordered spliterator?");
-        }
-
-        return new GroupingOnGatingSpliterator<E>(spliterator, open, openingElementIncluded, close, closingElementIncluded);
+    public static <E> GroupingOnGatingSpliterator<E> of(Spliterator<E> spliterator, Predicate<? super E> open, boolean openingElementIncluded, Predicate<? super E> close, boolean closingElementIncluded) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private GroupingOnGatingSpliterator(
-            Spliterator<E> spliterator,
-            Predicate<? super E> open, boolean openingElementIncluded,
-            Predicate<? super E> close, boolean closingElementIncluded) {
+    private GroupingOnGatingSpliterator(Spliterator<E> spliterator, Predicate<? super E> open, boolean openingElementIncluded, Predicate<? super E> close, boolean closingElementIncluded) {
         this.spliterator = spliterator;
         this.open = open;
         this.openingElementIncluded = openingElementIncluded;
@@ -70,57 +61,21 @@ public class GroupingOnGatingSpliterator<E> implements Spliterator<Stream<E>> {
 
     @Override
     public boolean tryAdvance(Consumer<? super Stream<E>> action) {
-
-        boolean hasMore = true;
-        while (hasMore && !groupReady) {
-            hasMore = spliterator.tryAdvance(e -> {
-                if (gateOpen && !close.test(e)) {
-                    builder.add(e);
-                    builderEmpty = false;
-                }
-                if (!gateOpen && open.test(e)) {
-                    gateOpen = true;
-                    if (openingElementIncluded) {
-                        builder.add(e);
-                        builderEmpty = false;
-                    }
-                }
-                if (gateOpen && close.test(e)) {
-                    if (closingElementIncluded) {
-                        builder.add(e);
-                        builderEmpty = false;
-                    }
-                    gateOpen = false;
-                    groupReady = true;
-                }
-            });
-        }
-
-        if ((groupReady || !hasMore) && !builderEmpty) {
-            action.accept(builder.build());
-            builder = Stream.builder();
-            builderEmpty = true;
-            groupReady = false;
-        }
-
-
-        return hasMore;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Spliterator<Stream<E>> trySplit() {
-        Spliterator<E> splitSpliterator = this.spliterator.trySplit();
-        return splitSpliterator == null ? null : new GroupingOnGatingSpliterator<>(splitSpliterator, open, openingElementIncluded, close, closingElementIncluded);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long estimateSize() {
-        return 0L;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int characteristics() {
-        // this spliterator is already ordered
-        return spliterator.characteristics() & ~Spliterator.SORTED & ~Spliterator.SIZED & ~Spliterator.SUBSIZED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

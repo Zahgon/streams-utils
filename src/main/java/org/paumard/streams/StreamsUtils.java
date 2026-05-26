@@ -13,15 +13,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.paumard.streams;
 
 import org.paumard.spliterators.*;
-
 import java.util.*;
 import java.util.function.*;
 import java.util.stream.*;
-
 import static java.util.function.Function.identity;
 
 /**
@@ -57,10 +54,7 @@ public class StreamsUtils {
      * @return A cycling stream.
      */
     public static <E> Stream<E> cycle(Stream<E> stream) {
-        Objects.requireNonNull(stream);
-
-        CyclingSpliterator<E> spliterator = CyclingSpliterator.of(stream.spliterator());
-        return StreamSupport.stream(spliterator, stream.isParallel()).onClose(stream::close).flatMap(identity());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -88,10 +82,7 @@ public class StreamsUtils {
      * @return A grouped stream of streams.
      */
     public static <E> Stream<Stream<E>> group(Stream<E> stream, int groupingFactor) {
-        Objects.requireNonNull(stream);
-
-        GroupingSpliterator<E> spliterator = GroupingSpliterator.of(stream.spliterator(), groupingFactor);
-        return StreamSupport.stream(spliterator, stream.isParallel()).onClose(stream::close);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -120,11 +111,7 @@ public class StreamsUtils {
      * @return A grouped stream of streams.
      */
     public static <E> Stream<Stream<E>> group(Stream<E> stream, Predicate<? super E> open, Predicate<? super E> close) {
-        Objects.requireNonNull(stream);
-        Objects.requireNonNull(open);
-        Objects.requireNonNull(close);
-
-        return group(stream, open, true, close, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -145,11 +132,7 @@ public class StreamsUtils {
      * @return A grouped stream of streams.
      */
     public static <E> Stream<Stream<E>> group(Stream<E> stream, Predicate<? super E> splitter, boolean included) {
-        Objects.requireNonNull(stream);
-        Objects.requireNonNull(splitter);
-
-        GroupingOnSplittingSpliterator<E> spliterator = GroupingOnSplittingSpliterator.of(stream.spliterator(), splitter, included);
-        return StreamSupport.stream(spliterator, stream.isParallel()).onClose(stream::close);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -168,10 +151,7 @@ public class StreamsUtils {
      * @return A grouped stream of streams.
      */
     public static <E> Stream<Stream<E>> group(Stream<E> stream, Predicate<? super E> splitter) {
-        Objects.requireNonNull(stream);
-        Objects.requireNonNull(splitter);
-
-        return group(stream, splitter, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -201,18 +181,9 @@ public class StreamsUtils {
      * @param <E>                    The type of the elements of the provided stream.
      * @return A grouped stream of streams.
      */
-    public static <E> Stream<Stream<E>> group(
-            Stream<E> stream,
-            Predicate<? super E> open, boolean openingElementIncluded,
-            Predicate<? super E> close, boolean closingElementIncluded) {
-        Objects.requireNonNull(stream);
-        Objects.requireNonNull(open);
-        Objects.requireNonNull(close);
-
-        GroupingOnGatingSpliterator<E> spliterator = GroupingOnGatingSpliterator.of(stream.spliterator(), open, openingElementIncluded, close, closingElementIncluded);
-        return StreamSupport.stream(spliterator, stream.isParallel()).onClose(stream::close);
+    public static <E> Stream<Stream<E>> group(Stream<E> stream, Predicate<? super E> open, boolean openingElementIncluded, Predicate<? super E> close, boolean closingElementIncluded) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * <p>Generates a stream by repeating the elements of the provided stream. The number of times an element is
@@ -241,10 +212,7 @@ public class StreamsUtils {
      * @return A repeating stream.
      */
     public static <E> Stream<E> repeat(Stream<E> stream, int repeatingFactor) {
-        Objects.requireNonNull(stream);
-
-        RepeatingSpliterator<E> spliterator = RepeatingSpliterator.of(stream.spliterator(), repeatingFactor);
-        return StreamSupport.stream(spliterator, stream.isParallel()).onClose(stream::close);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -281,10 +249,7 @@ public class StreamsUtils {
      * @return A rolling stream of streams.
      */
     public static <E> Stream<Stream<E>> roll(Stream<E> stream, int rollingFactor) {
-        Objects.requireNonNull(stream);
-
-        RollingSpliterator<E> spliterator = RollingSpliterator.of(stream.spliterator(), rollingFactor);
-        return StreamSupport.stream(spliterator, stream.isParallel()).onClose(stream::close);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -316,13 +281,7 @@ public class StreamsUtils {
      */
     @SafeVarargs
     public static <E> Stream<Stream<E>> traverse(Stream<E>... streams) {
-        Arrays.stream(streams).forEach(Objects::requireNonNull);
-
-        @SuppressWarnings("unchecked")
-        Spliterator<E>[] spliterators = Stream.of(streams).map(Stream::spliterator).toArray(Spliterator[]::new);
-        TraversingSpliterator<E> spliterator = TraversingSpliterator.of(spliterators);
-        return StreamSupport.stream(spliterator, Arrays.stream(streams).allMatch(Stream::isParallel))
-                .onClose(() -> Arrays.stream(streams).forEach(Stream::close));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -353,13 +312,7 @@ public class StreamsUtils {
      */
     @SafeVarargs
     public static <E> Stream<E> weave(Stream<E>... streams) {
-        Arrays.stream(streams).forEach(Objects::requireNonNull);
-
-        @SuppressWarnings("unchecked")
-        Spliterator<E>[] spliterators = Stream.of(streams).map(Stream::spliterator).toArray(Spliterator[]::new);
-        WeavingSpliterator<E> spliterator = WeavingSpliterator.of(spliterators);
-        return StreamSupport.stream(spliterator, Arrays.stream(streams).allMatch(Stream::isParallel))
-                .onClose(() -> Arrays.stream(streams).forEach(Stream::close));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -396,21 +349,7 @@ public class StreamsUtils {
      * @return A zipped stream.
      */
     public static <E1, E2, R> Stream<R> zip(Stream<E1> stream1, Stream<E2> stream2, BiFunction<? super E1, ? super E2, ? extends R> zipper) {
-        Objects.requireNonNull(stream1);
-        Objects.requireNonNull(stream2);
-        Objects.requireNonNull(zipper);
-
-        ZippingSpliterator.Builder<E1, E2, R> builder = new ZippingSpliterator.Builder<>();
-        ZippingSpliterator<E1, E2, R> spliterator =
-                builder.with(stream1.spliterator())
-                        .and(stream2.spliterator())
-                        .mergedBy(zipper)
-                        .build();
-        return StreamSupport.stream(spliterator, stream1.isParallel() && stream2.isParallel())
-                .onClose(() -> {
-                    stream1.close();
-                    stream2.close();
-                });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -431,20 +370,8 @@ public class StreamsUtils {
      * @param <R>                    the type of the elements of the returned stream.
      * @return the validated and transformed stream.
      */
-    public static <E, R> Stream<R> validate(Stream<E> stream, Predicate<? super E> validator,
-                                            Function<? super E, ? extends R> transformingIfValid, Function<? super E, ? extends R> transformingIfNotValid) {
-        Objects.requireNonNull(stream);
-        Objects.requireNonNull(validator);
-        Objects.requireNonNull(transformingIfValid);
-        Objects.requireNonNull(transformingIfNotValid);
-
-        ValidatingSpliterator.Builder<E, R> builder = new ValidatingSpliterator.Builder<>();
-        ValidatingSpliterator<E, R> spliterator = builder.with(stream.spliterator())
-                .validatedBy(validator)
-                .withValidFunction(transformingIfValid)
-                .withNotValidFunction(transformingIfNotValid)
-                .build();
-        return StreamSupport.stream(spliterator, stream.isParallel()).onClose(stream::close);
+    public static <E, R> Stream<R> validate(Stream<E> stream, Predicate<? super E> validator, Function<? super E, ? extends R> transformingIfValid, Function<? super E, ? extends R> transformingIfNotValid) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -464,7 +391,7 @@ public class StreamsUtils {
      * @return the validated and transformed stream.
      */
     public static <E> Stream<E> validate(Stream<E> stream, Predicate<? super E> validator, UnaryOperator<E> transformingIfNotValid) {
-        return validate(stream, validator, Function.identity(), transformingIfNotValid);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -482,11 +409,10 @@ public class StreamsUtils {
      * <a href="https://docs.oracle.com/javase/9/docs/api/java/util/stream/Stream.html#takeWhile-java.util.function.Predicate-">
      *     Stream.takeWhile(Predicate)</a> method that does the same.
      */
-    @Deprecated(since="2.0")
+    @Deprecated(since = "2.0")
     public static <E> Stream<E> interrupt(Stream<E> stream, Predicate<? super E> interruptor) {
         Objects.requireNonNull(stream);
         Objects.requireNonNull(interruptor);
-
         InterruptingSpliterator<E> spliterator = InterruptingSpliterator.of(stream.spliterator(), interruptor);
         return StreamSupport.stream(spliterator, stream.isParallel()).onClose(stream::close);
     }
@@ -506,15 +432,13 @@ public class StreamsUtils {
      * <a href="https://docs.oracle.com/javase/9/docs/api/java/util/stream/Stream.html#dropWhile-java.util.function.Predicate-">
      *     Stream.dropWhile(Predicate)</a> that does the same.
      */
-    @Deprecated(since="2.0")
+    @Deprecated(since = "2.0")
     public static <E> Stream<E> gate(Stream<E> stream, Predicate<? super E> validator) {
         Objects.requireNonNull(stream);
         Objects.requireNonNull(validator);
-
         GatingSpliterator<E> spliterator = GatingSpliterator.of(stream.spliterator(), validator);
         return StreamSupport.stream(spliterator, stream.isParallel()).onClose(stream::close);
     }
-
 
     /**
      * <p>Generates a stream that is computed from a provided stream following two steps.</p>
@@ -534,10 +458,7 @@ public class StreamsUtils {
      * @return a stream in which each value is the collection of the provided stream
      */
     public static <E, T> Stream<T> shiftingWindowCollect(Stream<E> stream, int rollingFactor, Collector<? super E, ?, ? extends T> collector) {
-        Objects.requireNonNull(stream);
-        Objects.requireNonNull(collector);
-
-        return roll(stream, rollingFactor).map(str -> str.collect(collector));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -558,11 +479,7 @@ public class StreamsUtils {
      * @return a stream in which each value is the average of the provided stream
      */
     public static <E> DoubleStream shiftingWindowAveragingInt(Stream<E> stream, int rollingFactor, ToIntFunction<? super E> mapper) {
-        Objects.requireNonNull(stream);
-        Objects.requireNonNull(mapper);
-
-        IntStream intStream = stream.mapToInt(mapper);
-        return shiftingWindowAveragingInt(intStream, rollingFactor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -578,12 +495,7 @@ public class StreamsUtils {
      * @return a stream in which each value is the collection of the provided stream
      */
     public static DoubleStream shiftingWindowAveragingInt(IntStream intStream, int rollingFactor) {
-        Objects.requireNonNull(intStream);
-
-        RollingOfIntSpliterator ofIntSpliterator = RollingOfIntSpliterator.of(intStream.spliterator(), rollingFactor);
-        return StreamSupport.stream(ofIntSpliterator, intStream.isParallel())
-                .onClose(intStream::close)
-                .mapToDouble(subStream -> subStream.average().getAsDouble());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -604,11 +516,7 @@ public class StreamsUtils {
      * @return a stream in which each value is the collection of the provided stream
      */
     public static <E> DoubleStream shiftingWindowAveragingLong(Stream<E> stream, int rollingFactor, ToLongFunction<? super E> mapper) {
-        Objects.requireNonNull(stream);
-        Objects.requireNonNull(mapper);
-
-        LongStream longStream = stream.mapToLong(mapper);
-        return shiftingWindowAveragingLong(longStream, rollingFactor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -624,12 +532,7 @@ public class StreamsUtils {
      * @return a stream in which each value is the collection of the provided stream
      */
     public static DoubleStream shiftingWindowAveragingLong(LongStream longStream, int rollingFactor) {
-        Objects.requireNonNull(longStream);
-
-        RollingOfLongSpliterator ofLongSpliterator = RollingOfLongSpliterator.of(longStream.spliterator(), rollingFactor);
-        return StreamSupport.stream(ofLongSpliterator, longStream.isParallel())
-                .onClose(longStream::close)
-                .mapToDouble(subStream -> subStream.average().getAsDouble());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -650,11 +553,7 @@ public class StreamsUtils {
      * @return a stream in which each value is the collection of the provided stream
      */
     public static <E> DoubleStream shiftingWindowAveragingDouble(Stream<E> stream, int rollingFactor, ToDoubleFunction<? super E> mapper) {
-        Objects.requireNonNull(stream);
-        Objects.requireNonNull(mapper);
-
-        DoubleStream doubleStream = stream.mapToDouble(mapper);
-        return shiftingWindowAveragingDouble(doubleStream, rollingFactor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -670,12 +569,7 @@ public class StreamsUtils {
      * @return a stream in which each value is the collection of the provided stream
      */
     public static DoubleStream shiftingWindowAveragingDouble(DoubleStream doubleStream, int rollingFactor) {
-        Objects.requireNonNull(doubleStream);
-
-        RollingOfDoubleSpliterator ofDoubleSpliterator = RollingOfDoubleSpliterator.of(doubleStream.spliterator(), rollingFactor);
-        return StreamSupport.stream(ofDoubleSpliterator, doubleStream.isParallel())
-                .onClose(doubleStream::close)
-                .mapToDouble(subStream -> subStream.average().getAsDouble());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -696,11 +590,7 @@ public class StreamsUtils {
      * @return a stream in which each value is the collection of the provided stream
      */
     public static <E> Stream<IntSummaryStatistics> shiftingWindowSummarizingInt(Stream<E> stream, int rollingFactor, ToIntFunction<? super E> mapper) {
-        Objects.requireNonNull(stream);
-        Objects.requireNonNull(mapper);
-
-        IntStream intStream = stream.mapToInt(mapper);
-        return shiftingWindowSummarizingInt(intStream, rollingFactor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -716,19 +606,7 @@ public class StreamsUtils {
      * @return a stream in which each value is the collection of the provided stream
      */
     public static Stream<IntSummaryStatistics> shiftingWindowSummarizingInt(IntStream intStream, int rollingFactor) {
-        Objects.requireNonNull(intStream);
-
-        RollingOfIntSpliterator ofIntSpliterator = RollingOfIntSpliterator.of(intStream.spliterator(), rollingFactor);
-
-        return StreamSupport.stream(ofIntSpliterator, intStream.isParallel())
-                .onClose(intStream::close)
-                .map(
-                        str -> str.collect(
-                                IntSummaryStatistics::new,
-                                IntSummaryStatistics::accept,
-                                IntSummaryStatistics::combine
-                        )
-                );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -749,11 +627,7 @@ public class StreamsUtils {
      * @return a stream in which each value is the collection of the provided stream
      */
     public static <E> Stream<LongSummaryStatistics> shiftingWindowSummarizingLong(Stream<E> stream, int rollingFactor, ToLongFunction<? super E> mapper) {
-        Objects.requireNonNull(stream);
-        Objects.requireNonNull(mapper);
-
-        LongStream longStream = stream.mapToLong(mapper);
-        return shiftingWindowSummarizingLong(longStream, rollingFactor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -769,19 +643,7 @@ public class StreamsUtils {
      * @return a stream in which each value is the collection of the provided stream
      */
     public static Stream<LongSummaryStatistics> shiftingWindowSummarizingLong(LongStream longStream, int rollingFactor) {
-        Objects.requireNonNull(longStream);
-
-        RollingOfLongSpliterator ofLongSpliterator = RollingOfLongSpliterator.of(longStream.spliterator(), rollingFactor);
-
-        return StreamSupport.stream(ofLongSpliterator, longStream.isParallel())
-                .onClose(longStream::close)
-                .map(
-                        str -> str.collect(
-                                LongSummaryStatistics::new,
-                                (longSummaryStatistics, value) -> longSummaryStatistics.accept(value),
-                                LongSummaryStatistics::combine
-                        )
-                );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -802,11 +664,7 @@ public class StreamsUtils {
      * @return a stream in which each value is the collection of the provided stream
      */
     public static <E> Stream<DoubleSummaryStatistics> shiftingWindowSummarizingDouble(Stream<E> stream, int rollingFactor, ToDoubleFunction<? super E> mapper) {
-        Objects.requireNonNull(stream);
-        Objects.requireNonNull(mapper);
-
-        DoubleStream doubleStream = stream.mapToDouble(mapper);
-        return shiftingWindowSummarizingLong(doubleStream, rollingFactor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -822,19 +680,7 @@ public class StreamsUtils {
      * @return a stream in which each value is the collection of the provided stream
      */
     public static Stream<DoubleSummaryStatistics> shiftingWindowSummarizingLong(DoubleStream doubleStream, int rollingFactor) {
-        Objects.requireNonNull(doubleStream);
-
-        RollingOfDoubleSpliterator ofDoubleSpliterator = RollingOfDoubleSpliterator.of(doubleStream.spliterator(), rollingFactor);
-
-        return StreamSupport.stream(ofDoubleSpliterator, doubleStream.isParallel())
-                .onClose(doubleStream::close)
-                .map(
-                        str -> str.collect(
-                                DoubleSummaryStatistics::new,
-                                DoubleSummaryStatistics::accept,
-                                DoubleSummaryStatistics::combine
-                        )
-                );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -850,12 +696,7 @@ public class StreamsUtils {
      * @return a stream of the cartesian product
      */
     public static <E> Stream<Map.Entry<E, E>> crossProduct(Stream<E> stream) {
-        Objects.requireNonNull(stream);
-
-        CrossProductOrderedSpliterator<E> spliterator =
-                CrossProductOrderedSpliterator.of(stream.spliterator());
-
-        return StreamSupport.stream(spliterator, stream.isParallel()).onClose(stream::close);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -872,12 +713,7 @@ public class StreamsUtils {
      * @return a stream of the cartesian product
      */
     public static <E> Stream<Map.Entry<E, E>> crossProductNoDoubles(Stream<E> stream) {
-        Objects.requireNonNull(stream);
-
-        CrossProductOrderedSpliterator<E> spliterator =
-                CrossProductOrderedSpliterator.noDoubles(stream.spliterator());
-
-        return StreamSupport.stream(spliterator, stream.isParallel()).onClose(stream::close);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -895,13 +731,7 @@ public class StreamsUtils {
      * @return a stream of the cartesian product
      */
     public static <E> Stream<Map.Entry<E, E>> crossProductOrdered(Stream<E> stream, Comparator<E> comparator) {
-        Objects.requireNonNull(stream);
-        Objects.requireNonNull(comparator);
-
-        CrossProductOrderedSpliterator<E> spliterator =
-                CrossProductOrderedSpliterator.ordered(stream.spliterator(), comparator);
-
-        return StreamSupport.stream(spliterator, stream.isParallel()).onClose(stream::close);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -918,12 +748,7 @@ public class StreamsUtils {
      * @return a stream of the cartesian product
      */
     public static <E extends Comparable<? super E>> Stream<Map.Entry<E, E>> crossProductNaturallyOrdered(Stream<E> stream) {
-        Objects.requireNonNull(stream);
-
-        CrossProductOrderedSpliterator<E> spliterator =
-                CrossProductOrderedSpliterator.ordered(stream.spliterator(), Comparator.naturalOrder());
-
-        return StreamSupport.stream(spliterator, stream.isParallel()).onClose(stream::close);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -937,12 +762,7 @@ public class StreamsUtils {
      * @return a filtered stream
      */
     public static <E> Stream<E> filteringAllMax(Stream<E> stream, Comparator<? super E> comparator) {
-
-        Objects.requireNonNull(stream);
-        Objects.requireNonNull(comparator);
-
-        FilteringAllMaxSpliterator<E> spliterator = FilteringAllMaxSpliterator.of(stream.spliterator(), comparator);
-        return StreamSupport.stream(spliterator, stream.isParallel()).onClose(stream::close);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -955,10 +775,7 @@ public class StreamsUtils {
      * @return a filtered stream
      */
     public static <E extends Comparable<? super E>> Stream<E> filteringAllMax(Stream<E> stream) {
-
-        Objects.requireNonNull(stream);
-
-        return filteringAllMax(stream, Comparator.naturalOrder());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -983,12 +800,7 @@ public class StreamsUtils {
      * @return the filtered stream
      */
     public static <E> Stream<E> filteringMaxValues(Stream<E> stream, int numberOfMaxes, Comparator<? super E> comparator) {
-
-        Objects.requireNonNull(stream);
-        Objects.requireNonNull(comparator);
-
-        FilteringMaxValuesSpliterator<E> spliterator = FilteringMaxValuesSpliterator.of(stream.spliterator(), numberOfMaxes, comparator);
-        return StreamSupport.stream(spliterator, stream.isParallel()).onClose(stream::close);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1005,10 +817,8 @@ public class StreamsUtils {
      * @return the filtered stream
      */
     public static <E extends Comparable<? super E>> Stream<E> filteringMaxValues(Stream<E> stream, int numberOfMaxes) {
-
-        return filteringMaxValues(stream, numberOfMaxes, Comparator.naturalOrder());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * <p>Generates a stream composed of the N greatest different values of the provided stream, compared using the
@@ -1032,12 +842,7 @@ public class StreamsUtils {
      * @return the filtered stream
      */
     public static <E> Stream<E> filteringMaxKeys(Stream<E> stream, int numberOfMaxes, Comparator<? super E> comparator) {
-
-        Objects.requireNonNull(stream);
-        Objects.requireNonNull(comparator);
-
-        FilteringMaxKeysSpliterator<E> spliterator = FilteringMaxKeysSpliterator.of(stream.spliterator(), numberOfMaxes, comparator);
-        return StreamSupport.stream(spliterator, stream.isParallel()).onClose(stream::close);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1054,8 +859,7 @@ public class StreamsUtils {
      * @return the filtered stream
      */
     public static <E extends Comparable<? super E>> Stream<E> filteringMaxKeys(Stream<E> stream, int numberOfMaxes) {
-
-        return filteringMaxKeys(stream, numberOfMaxes, Comparator.naturalOrder());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1074,12 +878,7 @@ public class StreamsUtils {
      * @return the accumulated stream
      */
     public static <E> Stream<E> accumulate(Stream<E> stream, BinaryOperator<E> operator) {
-
-        Objects.requireNonNull(stream);
-        Objects.requireNonNull(operator);
-
-        AccumulatingSpliterator<E> spliterator = AccumulatingSpliterator.of(stream.spliterator(), operator);
-        return StreamSupport.stream(spliterator, stream.isParallel()).onClose(stream::close);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1099,11 +898,6 @@ public class StreamsUtils {
      * @return the accumulated stream
      */
     public static <K, V> Stream<Map.Entry<K, V>> accumulateEntries(Stream<Map.Entry<K, V>> stream, BinaryOperator<V> operator) {
-
-        Objects.requireNonNull(stream);
-        Objects.requireNonNull(operator);
-
-        AccumulatingEntriesSpliterator<K, V> spliterator = AccumulatingEntriesSpliterator.of(stream.spliterator(), operator);
-        return StreamSupport.stream(spliterator, stream.isParallel()).onClose(stream::close);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

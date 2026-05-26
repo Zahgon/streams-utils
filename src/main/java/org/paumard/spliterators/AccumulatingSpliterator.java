@@ -13,11 +13,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.paumard.spliterators;
 
 import org.paumard.streams.StreamsUtils;
-
 import java.util.Objects;
 import java.util.Spliterator;
 import java.util.concurrent.atomic.AtomicReference;
@@ -32,19 +30,13 @@ import java.util.function.Consumer;
 public class AccumulatingSpliterator<E> implements Spliterator<E> {
 
     private BinaryOperator<E> operator;
+
     private final Spliterator<E> spliterator;
+
     private AtomicReference<E> accumulator;
 
     public static <E> AccumulatingSpliterator<E> of(Spliterator<E> spliterator, BinaryOperator<E> operator) {
-
-        Objects.requireNonNull(spliterator);
-        Objects.requireNonNull(operator);
-
-        if ((spliterator.characteristics() & Spliterator.ORDERED) == 0) {
-            throw new IllegalArgumentException(("Why would you try to accumulate a non-ORDERED spliterator?"));
-        }
-
-        return new AccumulatingSpliterator<>(spliterator, operator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private AccumulatingSpliterator(Spliterator<E> spliterator, BinaryOperator<E> operator) {
@@ -54,33 +46,21 @@ public class AccumulatingSpliterator<E> implements Spliterator<E> {
 
     @Override
     public boolean tryAdvance(Consumer<? super E> action) {
-        boolean hasMore = spliterator.tryAdvance(
-                e -> {
-                    if (accumulator == null) {
-                        accumulator = new AtomicReference<>(e);
-                        action.accept(e);
-                    } else {
-                        action.accept(accumulator.accumulateAndGet(e, operator));
-                    }
-                }
-        );
-
-        return hasMore;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Spliterator<E> trySplit() {
-        Spliterator<E> splitSpliterator = spliterator.trySplit();
-        return splitSpliterator == null ? null : new AccumulatingSpliterator<>(splitSpliterator, operator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long estimateSize() {
-        return spliterator.estimateSize();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int characteristics() {
-        return this.spliterator.characteristics();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

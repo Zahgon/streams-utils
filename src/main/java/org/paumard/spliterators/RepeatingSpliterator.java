@@ -13,11 +13,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.paumard.spliterators;
 
 import org.paumard.streams.StreamsUtils;
-
 import java.util.Objects;
 import java.util.Spliterator;
 import java.util.function.Consumer;
@@ -31,20 +29,15 @@ import java.util.stream.IntStream;
 public class RepeatingSpliterator<E> implements Spliterator<E> {
 
     private final int repeating;
+
     private int currentRepeat = 0;
+
     private final Spliterator<E> spliterator;
+
     private E currentValue;
 
     public static <E> RepeatingSpliterator<E> of(Spliterator<E> spliterator, int repeating) {
-        Objects.requireNonNull(spliterator);
-        if (repeating <= 1) {
-            throw new IllegalArgumentException (("Why would you build a repeating spliterator with a repeating factor of less than 2?"));
-        }
-        if ((spliterator.characteristics() & Spliterator.SIZED) == 0) {
-            throw new IllegalArgumentException (("Why would you try to repeat a non-SIZED spliterator?"));
-        }
-
-        return new RepeatingSpliterator<>(spliterator, repeating);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private RepeatingSpliterator(Spliterator<E> spliterator, int repeating) {
@@ -54,33 +47,21 @@ public class RepeatingSpliterator<E> implements Spliterator<E> {
 
     @Override
     public boolean tryAdvance(Consumer<? super E> action) {
-        if (currentRepeat > 0) {
-            currentRepeat--;
-            action.accept(currentValue);
-            return true;
-        } else if (spliterator.tryAdvance(e -> { currentValue = e; })) {
-            currentRepeat = repeating - 1;
-            action.accept(currentValue);
-            return true;
-        } else {
-            return false;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Spliterator<E> trySplit() {
-        Spliterator<E> splitSpliterator = spliterator.trySplit();
-        return splitSpliterator == null ? null : new RepeatingSpliterator<>(splitSpliterator, repeating);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long estimateSize() {
-        long estimateSize = spliterator.estimateSize();
-        return (estimateSize == Long.MAX_VALUE) || (estimateSize*repeating < estimateSize) ? Long.MAX_VALUE : estimateSize*repeating;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int characteristics() {
-        return this.spliterator.characteristics() & ~Spliterator.SORTED | Spliterator.ORDERED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -13,11 +13,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.paumard.spliterators;
 
 import org.paumard.streams.StreamsUtils;
-
 import java.util.Comparator;
 import java.util.Objects;
 import java.util.Spliterator;
@@ -32,14 +30,13 @@ import java.util.function.Predicate;
 public class GatingSpliterator<E> implements Spliterator<E> {
 
     private final Spliterator<E> spliterator;
+
     private final Predicate<? super E> gate;
+
     private boolean gateIsOpenned = false;
 
     public static <E> GatingSpliterator<E> of(Spliterator<E> spliterator, Predicate<? super E> gate) {
-        Objects.requireNonNull(spliterator);
-        Objects.requireNonNull(gate);
-
-        return new GatingSpliterator<>(spliterator, gate);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private GatingSpliterator(Spliterator<E> spliterator, Predicate<? super E> gate) {
@@ -49,55 +46,26 @@ public class GatingSpliterator<E> implements Spliterator<E> {
 
     @Override
     public boolean tryAdvance(Consumer<? super E> action) {
-
-        boolean hasMore = false;
-        if (!gateIsOpenned) {
-            hasMore = spliterator.tryAdvance(e -> {
-                if (gate.test(e)) {
-                    gateIsOpenned = true;
-                    action.accept(e);
-                }
-            });
-            if (hasMore && gateIsOpenned) {
-                return true;
-            }
-        }
-        while (!gateIsOpenned && hasMore) {
-            hasMore = spliterator.tryAdvance(e -> {
-                if (gate.test(e)) {
-                    gateIsOpenned = true;
-                    action.accept(e);
-                }
-            });
-            if (hasMore && gateIsOpenned) {
-                return true;
-            }
-        }
-        if (gateIsOpenned) {
-            hasMore = spliterator.tryAdvance(action);
-        }
-
-        return hasMore;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Spliterator<E> trySplit() {
-        Spliterator<E> split = this.spliterator.trySplit();
-        return split == null ? null : new GatingSpliterator<>(split, gate);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long estimateSize() {
-        return 0L;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int characteristics() {
-        return this.spliterator.characteristics() & ~Spliterator.SIZED & ~Spliterator.SUBSIZED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Comparator<? super E> getComparator() {
-        return this.spliterator.getComparator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

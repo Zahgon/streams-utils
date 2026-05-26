@@ -13,11 +13,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.paumard.spliterators;
 
 import org.paumard.streams.StreamsUtils;
-
 import java.util.Comparator;
 import java.util.Objects;
 import java.util.Spliterator;
@@ -32,14 +30,13 @@ import java.util.function.Predicate;
 public class InterruptingSpliterator<E> implements Spliterator<E> {
 
     private final Spliterator<E> spliterator;
+
     private final Predicate<? super E> interruptor;
+
     private boolean hasBeenInterrupted = false;
 
     public static <E> InterruptingSpliterator<E> of(Spliterator<E> spliterator, Predicate<? super E> interruptor) {
-        Objects.requireNonNull(spliterator);
-        Objects.requireNonNull(interruptor);
-
-        return new InterruptingSpliterator<E>(spliterator, interruptor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private InterruptingSpliterator(Spliterator<E> spliterator, Predicate<? super E> interruptor) {
@@ -49,36 +46,26 @@ public class InterruptingSpliterator<E> implements Spliterator<E> {
 
     @Override
     public boolean tryAdvance(Consumer<? super E> action) {
-
-        boolean hasMore = spliterator.tryAdvance(e -> {
-            if (interruptor.test(e)) {
-                hasBeenInterrupted = true;
-            } else {
-                action.accept(e);
-            }
-        });
-
-        return hasMore && !hasBeenInterrupted;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Spliterator<E> trySplit() {
-        Spliterator<E> split = this.spliterator.trySplit();
-        return split == null ? null : new InterruptingSpliterator<>(split, interruptor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long estimateSize() {
-        return 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int characteristics() {
-        return this.spliterator.characteristics() & ~Spliterator.SIZED & ~Spliterator.SUBSIZED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Comparator<? super E> getComparator() {
-        return this.spliterator.getComparator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

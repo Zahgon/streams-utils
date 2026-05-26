@@ -13,11 +13,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.paumard.spliterators;
 
 import org.paumard.streams.StreamsUtils;
-
 import java.util.Objects;
 import java.util.Spliterator;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -32,19 +30,12 @@ import java.util.stream.Stream;
 public class TraversingSpliterator<E> implements Spliterator<Stream<E>> {
 
     private final Spliterator<E>[] spliterators;
+
     private final AtomicBoolean firstGroup = new AtomicBoolean(true);
 
     @SafeVarargs
     public static <E> TraversingSpliterator<E> of(Spliterator<E>... spliterators) {
-        Objects.requireNonNull(spliterators);
-        if (spliterators.length < 2) {
-            throw new IllegalArgumentException ("Why would you want to traverse less than two streams?");
-        }
-        if (Stream.of(spliterators).mapToInt(Spliterator::characteristics).reduce(Spliterator.ORDERED, (i1, i2) -> i1 & i2) == 0) {
-            throw new IllegalArgumentException ("Why would you want to traverse non ordered spliterators?");
-        }
-
-        return new TraversingSpliterator<>(spliterators);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SafeVarargs
@@ -54,39 +45,21 @@ public class TraversingSpliterator<E> implements Spliterator<Stream<E>> {
 
     @Override
     public boolean tryAdvance(Consumer<? super Stream<E>> action) {
-        Stream.Builder<E> builder = Stream.builder();
-        boolean hasMore = true;
-        for (Spliterator<E> spliterator : spliterators) {
-            hasMore &= spliterator.tryAdvance(builder::add);
-        }
-        if (hasMore) {
-            action.accept(builder.build());
-            firstGroup.getAndSet(false);
-        }
-        if (!hasMore && firstGroup.getAndSet(false))
-            action.accept(Stream.<E>empty());
-        return hasMore;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     @Override
     public Spliterator<Stream<E>> trySplit() {
-        @SuppressWarnings("unchecked")
-        TraversingSpliterator<E>[] spliterators =
-                Stream.of(this.spliterators).map(Spliterator::trySplit).toArray(TraversingSpliterator[]::new);
-        return new TraversingSpliterator<>((Spliterator<E>[]) spliterators);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long estimateSize() {
-        return Stream.of(spliterators).mapToLong(Spliterator::estimateSize).min().getAsLong();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int characteristics() {
-        return Stream.of(spliterators)
-                .mapToInt(Spliterator::characteristics)
-                .reduce(0xFFFFFFFF, (i1, i2) -> i1 & i2)
-                & ~Spliterator.SORTED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }
